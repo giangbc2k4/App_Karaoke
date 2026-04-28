@@ -1,0 +1,16 @@
+node_modules
+.git
+.gitignore
+npm-debug.log
+yarn-error.log
+.expo
+dist
+build
+android
+ios
+*.log
+*.tmp
+
+# chặn thư mục hệ thống (QUAN TRỌNG)
+AppData
+Temp
