@@ -13,27 +13,32 @@ export default function TabLayout() {
       headerShown: false,
       tabBarStyle: {
         backgroundColor: C.white,
-        borderTopColor: C.border,
+        borderTopColor: C.divider,
         borderTopWidth: 1,
-        height: 54 + bottomPad,
+        height: 62 + bottomPad,
         paddingBottom: bottomPad,
-        paddingTop: 6,
+        paddingTop: 8,
+        paddingHorizontal: 12,
       },
       tabBarActiveTintColor: C.primary,
       tabBarInactiveTintColor: C.textHint,
-      tabBarLabelStyle: { ...F.xs, fontWeight: '600' },
+      tabBarLabelStyle: { ...F.xs, fontWeight: '700' },
+      tabBarItemStyle: {
+        borderRadius: 8,
+        marginHorizontal: 3,
+      },
     }}>
       <Tabs.Screen name="index" options={{
-        title: 'Phòng',
-        tabBarIcon: ({ color }) => <Text style={{ fontSize: 22, color }}>🏠</Text>,
+        title: 'Tổng quan',
+        tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>▦</Text>,
       }} />
       <Tabs.Screen name="history" options={{
-        title: 'Lịch sử',
-        tabBarIcon: ({ color }) => <Text style={{ fontSize: 22, color }}>📋</Text>,
+        title: 'Phiên',
+        tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>↺</Text>,
       }} />
       <Tabs.Screen name="settings" options={{
         title: 'Cài đặt',
-        tabBarIcon: ({ color }) => <Text style={{ fontSize: 22, color }}>⚙️</Text>,
+        tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>⚙</Text>,
       }} />
     </Tabs>
   );

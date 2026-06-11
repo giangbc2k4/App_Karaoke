@@ -1,9 +1,28 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { PressButton } from '@/components/press-button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useStore } from '@/data/store';
 import { C, S, F, R, shadow } from '@/constants/theme';
+
+function StatCard({ icon, label, value, tone, meta }: { icon: string; label: string; value: string | number; tone: 'green' | 'blue'; meta: string }) {
+  const palette = {
+    green: { fg: C.green, bg: C.greenBg },
+    blue: { fg: C.primary, bg: C.primaryLight },
+  }[tone];
+
+  return (
+    <View style={[s.statCard, shadow(1)]}>
+      <View style={[s.statIcon, { backgroundColor: palette.bg }]}>
+        <Text style={[s.statIconTxt, { color: palette.fg }]}>{icon}</Text>
+      </View>
+      <Text style={[s.statMeta, { color: palette.fg }]}>{meta}</Text>
+      <Text style={s.statLabel}>{label}</Text>
+      <Text style={[s.statValue, { color: palette.fg }]}>{value}</Text>
+    </View>
+  );
+}
 
 export default function RoomsScreen() {
   const { rooms, openRoom } = useStore();
@@ -11,12 +30,13 @@ export default function RoomsScreen() {
   const insets = useSafeAreaInsets();
   const avail = rooms.filter(r => r.status === 'available').length;
   const occ = rooms.filter(r => r.status === 'occupied').length;
+  const today = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   const press = (id: string) => {
-    const r = rooms.find(x => x.id === id)!;
-    if (r.status === 'available') {
-      Alert.alert('Mở phòng', `Mở ${r.name} và bày đồ?`, [
-        { text: 'Huỷ', style: 'cancel' },
+    const room = rooms.find(x => x.id === id)!;
+    if (room.status === 'available') {
+      Alert.alert('Mở phòng', `Mở ${room.name} và bày đồ?`, [
+        { text: 'Hủy', style: 'cancel' },
         { text: 'Mở phòng', onPress: () => openRoom(id) },
       ]);
     } else {
@@ -25,63 +45,74 @@ export default function RoomsScreen() {
   };
 
   const time = (t?: string) => {
-    if (!t) return '';
-    const m = Math.floor((Date.now() - new Date(t).getTime()) / 60000);
+    if (!t) return 'Chưa mở';
+    const m = Math.max(0, Math.floor((Date.now() - new Date(t).getTime()) / 60000));
     return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}p` : `${m} phút`;
   };
 
   return (
     <View style={s.container}>
-      {/* Header */}
       <View style={[s.header, { paddingTop: Math.max(insets.top, 12) + 12 }]}>
-        <Text style={s.title}>Quản lý phòng</Text>
-        <View style={s.badges}>
-          <View style={[s.badge, { backgroundColor: C.greenBg }]}>
-            <View style={[s.dot, { backgroundColor: C.green }]} />
-            <Text style={[s.badgeText, { color: C.green }]}>{avail} trống</Text>
-          </View>
-          <View style={[s.badge, { backgroundColor: C.orangeBg }]}>
-            <View style={[s.dot, { backgroundColor: C.orange }]} />
-            <Text style={[s.badgeText, { color: C.orange }]}>{occ} đang dùng</Text>
-          </View>
+        <View>
+          <Text style={s.brand}>Karaoke Manager</Text>
+          <Text style={s.brandSub}>Mobile Room Manager</Text>
+        </View>
+        <View style={s.avatar}>
+          <Text style={s.avatarTxt}>H</Text>
         </View>
       </View>
 
-      {/* Room grid */}
-      <ScrollView contentContainerStyle={s.grid} showsVerticalScrollIndicator={false}>
-        {rooms.map(room => {
-          const active = room.status === 'occupied';
-          return (
-            <TouchableOpacity
-              key={room.id}
-              style={[s.card, shadow(2), active && s.cardActive]}
-              onPress={() => press(room.id)}
-              activeOpacity={0.7}
-            >
-              {/* Room icon */}
-              <View style={[s.iconWrap, { backgroundColor: active ? C.orangeBg : C.primaryLight }]}>
-                <Text style={s.icon}>{room.name.includes('VIP') ? '👑' : '🎤'}</Text>
-              </View>
+      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+        <View style={s.hero}>
+          <Text style={s.welcome}>Chào mừng trở lại,</Text>
+          <Text style={s.title}>{today}</Text>
+        </View>
 
-              <Text style={s.roomName}>{room.name}</Text>
+        <View style={s.stats}>
+          <StatCard icon="◉" label="Đang hoạt động" value={occ.toString().padStart(2, '0')} tone="green" meta="ONLINE" />
+          <StatCard icon="□" label="Phòng trống" value={avail.toString().padStart(2, '0')} tone="blue" meta="AVAILABLE" />
+        </View>
 
-              {active ? (
-                <>
-                  <View style={[s.statusPill, { backgroundColor: C.orange }]}>
-                    <Text style={s.statusText}>Đang dùng</Text>
+        <View style={s.listBlock}>
+          <View style={s.panelHead}>
+            <Text style={s.panelTitle}>Danh sách phòng</Text>
+            <Text style={s.panelCount}>{rooms.length} phòng</Text>
+          </View>
+          {rooms.map(room => {
+            const active = room.status === 'occupied';
+            return (
+              <TouchableOpacity
+                key={room.id}
+                style={[s.roomCard, shadow(1)]}
+                onPress={() => press(room.id)}
+                activeOpacity={0.65}
+              >
+                <View style={s.roomTop}>
+                  <View style={[s.roomIcon, { backgroundColor: active ? C.orangeBg : C.primaryLight }]}>
+                    <Text style={[s.roomIconTxt, { color: active ? C.orange : C.primary }]}>{room.name.includes('VIP') ? 'VIP' : 'RM'}</Text>
                   </View>
-                  <Text style={s.timeText}>⏱ {time(room.startTime)}</Text>
-                  <Text style={s.goText}>Đối soát →</Text>
-                </>
-              ) : (
-                <View style={[s.statusPill, { backgroundColor: C.green }]}>
-                  <Text style={s.statusText}>Trống</Text>
+                  <View style={s.roomInfo}>
+                    <Text style={s.roomName}>{room.name}</Text>
+                    <Text style={s.roomId}>{room.id}</Text>
+                  </View>
+                  <View style={[s.statusPill, { backgroundColor: active ? C.greenBg : C.bgSoft }]}>
+                    <View style={[s.dot, { backgroundColor: active ? C.green : C.textHint }]} />
+                    <Text style={[s.statusText, { color: active ? C.green : C.textSec }]}>{active ? 'ACTIVE' : 'IDLE'}</Text>
+                  </View>
                 </View>
-              )}
-            </TouchableOpacity>
-          );
-        })}
-        <View style={{ height: 80 }} />
+                <View style={s.roomBottom}>
+                  <View>
+                    <Text style={s.metaLabel}>THỜI GIAN</Text>
+                    <Text style={s.rowText}>{time(room.startTime)}</Text>
+                  </View>
+                  <PressButton style={[s.actionBtn, active && s.actionBtnActive]} onPress={() => press(room.id)}>
+                    <Text style={[s.actionTxt, active && s.actionTxtActive]}>{active ? 'Đối soát' : 'Mở'}</Text>
+                  </PressButton>
+                </View>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
       </ScrollView>
     </View>
   );
@@ -90,49 +121,63 @@ export default function RoomsScreen() {
 const s = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
   header: {
-    backgroundColor: C.white,
-    paddingBottom: S.lg,
+    backgroundColor: C.bg,
+    paddingBottom: S.md,
     paddingHorizontal: S.xl,
-    borderBottomWidth: 1,
-    borderBottomColor: C.divider,
-  },
-  title: { ...F.xl, fontWeight: '700', color: C.text },
-  badges: { flexDirection: 'row', gap: S.sm, marginTop: S.md },
-  badge: { flexDirection: 'row', alignItems: 'center', gap: S.xs, paddingHorizontal: S.md, paddingVertical: S.xs, borderRadius: 20 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
-  badgeText: { ...F.sm, fontWeight: '600' },
-
-  grid: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    padding: S.md,
-    gap: S.md,
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
-  card: {
-    width: '47.5%',
+  brand: { ...F.lg, fontWeight: '800', color: C.text },
+  brandSub: { ...F.xs, fontWeight: '800', color: C.textHint, textTransform: 'uppercase', letterSpacing: 1 },
+  avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.primary, justifyContent: 'center', alignItems: 'center' },
+  avatarTxt: { ...F.sm, color: C.white, fontWeight: '800' },
+  content: { paddingHorizontal: S.lg, paddingBottom: S.xxl },
+  hero: { paddingTop: S.lg, paddingBottom: S.lg },
+  welcome: { ...F.md, color: C.textSec, marginBottom: S.xs },
+  title: { ...F.xxl, fontWeight: '900', color: C.text },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: S.sm, marginBottom: S.xl },
+  statCard: {
+    flexGrow: 1,
+    flexBasis: '48%',
+    minWidth: 138,
     backgroundColor: C.white,
     borderRadius: R.md,
-    padding: S.lg,
-    alignItems: 'center',
     borderWidth: 1,
     borderColor: C.divider,
+    padding: S.md,
+    minHeight: 120,
   },
-  cardActive: {
-    borderColor: C.orange,
-    borderWidth: 1.5,
+  statIcon: { width: 50, height: 50, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginBottom: S.md },
+  statIconTxt: { fontSize: 18, fontWeight: '900' },
+  statMeta: { ...F.xs, fontWeight: '900', textAlign: 'right', marginTop: -58, marginBottom: 38, letterSpacing: 1 },
+  statLabel: { ...F.sm, color: C.textSec, fontWeight: '700' },
+  statValue: { ...F.xxl, fontWeight: '900', marginTop: 2 },
+  listBlock: { gap: S.md },
+  panelHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: S.xs },
+  panelTitle: { ...F.lg, color: C.text, fontWeight: '800' },
+  panelCount: { ...F.sm, color: C.textSec },
+  roomCard: {
+    backgroundColor: C.white,
+    borderRadius: R.lg,
+    borderWidth: 1,
+    borderColor: C.divider,
+    padding: S.lg,
   },
-  iconWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: S.sm,
-  },
-  icon: { fontSize: 24 },
-  roomName: { ...F.lg, fontWeight: '700', color: C.text, marginBottom: S.sm },
-  statusPill: { paddingHorizontal: S.md, paddingVertical: 3, borderRadius: 10 },
-  statusText: { ...F.xs, fontWeight: '600', color: C.textWhite },
-  timeText: { ...F.sm, color: C.orange, fontWeight: '600', marginTop: S.sm },
-  goText: { ...F.xs, color: C.primary, fontWeight: '600', marginTop: S.xs },
+  roomTop: { flexDirection: 'row', alignItems: 'center', gap: S.md },
+  roomInfo: { flex: 1 },
+  roomIcon: { width: 42, height: 42, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  roomIconTxt: { ...F.xs, fontWeight: '900' },
+  roomName: { ...F.md, color: C.text, fontWeight: '800' },
+  roomId: { ...F.xs, color: C.textHint, marginTop: 1 },
+  statusPill: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: S.xs, paddingHorizontal: S.sm, paddingVertical: 5, borderRadius: 6 },
+  dot: { width: 6, height: 6, borderRadius: 3 },
+  statusText: { ...F.xs, fontWeight: '900' },
+  roomBottom: { marginTop: S.lg, paddingTop: S.md, borderTopWidth: 1, borderTopColor: C.divider, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  metaLabel: { ...F.xs, color: C.textHint, fontWeight: '900', letterSpacing: 0.8 },
+  rowText: { ...F.sm, color: C.textSec, fontWeight: '700', marginTop: 2 },
+  actionBtn: { borderWidth: 1, borderColor: C.border, borderRadius: 8, paddingHorizontal: S.xl, paddingVertical: S.md, backgroundColor: C.white, minWidth: 96, alignItems: 'center' },
+  actionBtnActive: { borderColor: C.primary, backgroundColor: C.primaryLight },
+  actionTxt: { ...F.xs, color: C.textSec, fontWeight: '800' },
+  actionTxtActive: { color: C.primary },
 });

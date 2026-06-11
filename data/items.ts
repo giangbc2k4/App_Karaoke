@@ -6,7 +6,7 @@ export interface ItemType {
   price: number; // VND
   unit: string; // 'chai', 'lon', 'gói', 'ly', 'két'...
   defaultQty: number; // Số lượng bày mặc định
-  category: 'beer' | 'softdrink' | 'snack' | 'fruit' | 'other';
+  category: 'hourly' | 'beer' | 'softdrink' | 'snack' | 'fruit' | 'other' | 'extra';
   emoji: string;        // fallback khi không có ảnh
   imageUri?: string;    // URI ảnh do user chọn (cho custom items)
 }
@@ -30,6 +30,9 @@ export const ITEM_IMAGES: Record<string, any> = {
 };
 
 export const DEFAULT_ITEMS: ItemType[] = [
+  // Dịch vụ theo giờ (auto-tính từ thời gian mở phòng)
+  { id: 'gio-hat', name: 'Giờ hát', price: 100000, unit: 'giờ', defaultQty: 0, category: 'hourly', emoji: '🎤' },
+
   // Bia
   { id: 'bia-tiger', name: 'Bia Tiger', price: 18000, unit: 'lon', defaultQty: 12, category: 'beer', emoji: '🍺' },
   { id: 'bia-saigon', name: 'Bia Sài Gòn', price: 15000, unit: 'lon', defaultQty: 12, category: 'beer', emoji: '🍺' },
@@ -56,14 +59,16 @@ export const DEFAULT_ITEMS: ItemType[] = [
 ];
 
 export const CATEGORY_LABELS: Record<string, string> = {
+  hourly: '⏰ Dịch vụ theo giờ',
   beer: '🍺 Bia',
   softdrink: '🥤 Nước ngọt',
   snack: '🍿 Đồ ăn vặt',
   fruit: '🍉 Trái cây',
   other: '📦 Khác',
+  extra: '🛒 Phát sinh',
 };
 
-export const CATEGORY_ORDER = ['beer', 'softdrink', 'snack', 'fruit', 'other'];
+export const CATEGORY_ORDER = ['hourly', 'beer', 'softdrink', 'snack', 'fruit', 'other', 'extra'];
 
 export function formatVND(amount: number): string {
   return amount.toLocaleString('vi-VN') + 'đ';
