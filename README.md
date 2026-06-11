@@ -1,50 +1,59 @@
-# Welcome to your Expo app 👋
+# App_Karaoke
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile app for managing karaoke room orders, checkout, and bill history. The app is built with Expo Router and React Native, with local product/order data and assets for drinks and snacks.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Room order screen with menu items and product images.
+- Checkout flow by room ID.
+- Bill screen and order history.
+- Settings tab for app configuration.
+- Local data modules for items, store information, and bill templates.
+- APK build helper scripts.
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- Expo 54
+- React Native 0.81
+- React 19
+- TypeScript
+- Expo Router
+- AsyncStorage
+- Expo Image Picker, Print, Sharing, File System
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+app/                 App routes and tab screens
+components/          Reusable UI components
+constants/           Theme constants
+data/                Store, item, and bill template data
+assets/images/       Product and app images
+build-apk.js         APK build helper
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+```bash
+npm install
+npm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Run on a target platform:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run android
+npm run ios
+npm run web
+```
 
-## Join the community
+## Build APK
 
-Join our community of developers creating universal apps.
+```bash
+node build-apk.js
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Notes
+
+- Product data is currently stored locally in the repository.
+- Add screenshots of the order, checkout, bill, and history screens before using this as a portfolio project.
