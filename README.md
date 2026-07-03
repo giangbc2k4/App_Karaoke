@@ -1,17 +1,17 @@
 # App_Karaoke
 
-Mobile app for managing karaoke room orders, checkout, and bill history. The app is built with Expo Router and React Native, with local product/order data and assets for drinks and snacks.
+Ứng dụng di động quản lý gọi món theo phòng karaoke, thanh toán và lịch sử hóa đơn. Dự án dùng Expo Router, React Native cùng dữ liệu sản phẩm/đơn hàng cục bộ.
 
-## Features
+## Tính năng
 
-- Room order screen with menu items and product images.
-- Checkout flow by room ID.
-- Bill screen and order history.
-- Settings tab for app configuration.
-- Local data modules for items, store information, and bill templates.
-- APK build helper scripts.
+- Màn hình gọi món với menu và ảnh sản phẩm.
+- Thanh toán theo mã phòng.
+- Màn hình hóa đơn và lịch sử đơn hàng.
+- Tab cài đặt ứng dụng.
+- Module dữ liệu cục bộ cho sản phẩm, cửa hàng và mẫu hóa đơn.
+- Script hỗ trợ tạo APK.
 
-## Tech Stack
+## Công nghệ
 
 - Expo 54
 - React Native 0.81
@@ -21,7 +21,7 @@ Mobile app for managing karaoke room orders, checkout, and bill history. The app
 - AsyncStorage
 - Expo Image Picker, Print, Sharing, File System
 
-## Project Structure
+## Cấu trúc dự án
 
 ```text
 app/                 App routes and tab screens
@@ -32,14 +32,14 @@ assets/images/       Product and app images
 build-apk.js         APK build helper
 ```
 
-## Getting Started
+## Cài đặt và chạy
 
 ```bash
 npm install
 npm start
 ```
 
-Run on a target platform:
+Chạy trên nền tảng mong muốn:
 
 ```bash
 npm run android
@@ -47,16 +47,16 @@ npm run ios
 npm run web
 ```
 
-## Build APK
+## Tạo APK
 
 ```bash
 node build-apk.js
 ```
 
-## Notes
+## Ghi chú
 
-- Product data is currently stored locally in the repository.
-- Add screenshots of the order, checkout, bill, and history screens before using this as a portfolio project.
+- Dữ liệu sản phẩm hiện được lưu cục bộ trong repository.
+- Nên bổ sung ảnh màn hình gọi món, thanh toán, hóa đơn và lịch sử khi dùng làm dự án portfolio.
 
 ## Luồng sử dụng chi tiết
 
