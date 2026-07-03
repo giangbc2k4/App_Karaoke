@@ -57,3 +57,32 @@ node build-apk.js
 
 - Product data is currently stored locally in the repository.
 - Add screenshots of the order, checkout, bill, and history screens before using this as a portfolio project.
+
+## Luồng sử dụng chi tiết
+
+1. Nhân viên mở tab phòng và chọn phòng cần phục vụ.
+2. Mặt hàng trong `data/items.ts` được thêm vào đơn với số lượng tương ứng.
+3. Màn hình checkout theo `roomId` tổng hợp món, số lượng và thành tiền.
+4. Sau khi xác nhận, hóa đơn được lưu cục bộ và xuất hiện trong lịch sử.
+5. Màn hình bill có thể dùng các module Print/Sharing/File System để in hoặc chia sẻ chứng từ.
+
+## Dữ liệu và tùy chỉnh cửa hàng
+
+- `data/items.ts`: danh mục bia, nước ngọt, đồ ăn và giá bán.
+- `data/store.ts`: thông tin cửa hàng hiển thị trên hóa đơn.
+- `data/bill-templates.ts`: nội dung/mẫu trình bày hóa đơn.
+- `assets/images/`: ảnh sản phẩm và nhận diện ứng dụng.
+
+Khi thay đổi sản phẩm, giữ ID ổn định để hóa đơn cũ vẫn đọc đúng. Giá nên lưu dưới dạng số nguyên VND, không dùng số thực. Dữ liệu hiện ở local nên cần sao lưu trước khi xóa app hoặc đổi thiết bị.
+
+## Build và phát hành
+
+Repository có `eas.json`, `build-apk.js` và `build-apk.bat`. Trước khi build, đăng nhập Expo/EAS, kiểm tra package identifier trong `app.json`, icon/splash và version. Có thể chạy `node build-apk.js` theo helper hiện có hoặc dùng trực tiếp `eas build --platform android`.
+
+## Giới hạn và an toàn dữ liệu
+
+- Chưa có backend hay đồng bộ nhiều thiết bị.
+- AsyncStorage phù hợp dữ liệu nhỏ, không phải cơ sở dữ liệu giao dịch.
+- Cần chống bấm thanh toán hai lần và xác nhận trước khi xóa hóa đơn.
+- Cần kiểm thử in/chia sẻ trên thiết bị thật; web có thể không hỗ trợ đầy đủ API native.
+- Nếu dùng thực tế, nên thêm đăng nhập nhân viên, phân quyền, ca làm và backup.
